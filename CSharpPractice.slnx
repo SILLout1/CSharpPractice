@@ -1,6 +1,4 @@
 <Solution>
-  <Folder Name="/DataTypes/">
-    <Project Path="DataTypes/Task1/Task1.csproj" />
-    <Project Path="DataTypes/Task2/Task2.csproj" />
-  </Folder>
+  <Project Path="Типы данных/Task1/Task1.csproj" />
+  <Project Path="Типы данных/Task2/Task2.csproj" />
 </Solution>

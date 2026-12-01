@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Делегаты и события/">
+    <Project Path="Делегаты и события/Task1/Task1.csproj" />
+  </Folder>
   <Folder Name="/Коллекции/">
     <Project Path="Коллекции/Task1/Task1.csproj" />
   </Folder>

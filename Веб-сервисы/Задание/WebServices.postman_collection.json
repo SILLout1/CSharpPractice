@@ -1,0 +1,124 @@
+{
+	"info": {
+		"name": "WebServices",
+		"description": "Практика работы с HTTP-запросами.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get Currency Rates",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('Status code is 200', function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=14/01/2025",
+					"protocol": "https",
+					"host": ["www", "cbr", "ru"],
+					"path": ["scripts", "XML_daily.asp"],
+					"query": [
+						{
+							"key": "date_req",
+							"value": "14/01/2025"
+						}
+					]
+				},
+				"description": "Получение курсов валют на указанную дату."
+			},
+			"response": []
+		},
+		{
+			"name": "Create User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('Status code is 201', function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"pm.test('User is created', function () {",
+							"    const user = pm.response.json();",
+							"    pm.expect(user.id).to.be.a('number');",
+							"    pm.expect(user.firstName).to.eql('Ivan');",
+							"    pm.expect(user.lastName).to.eql('Ivanov');",
+							"    pm.expect(user.age).to.eql(25);",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"firstName\": \"Ivan\",\n\t\"lastName\": \"Ivanov\",\n\t\"age\": 25\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://dummyjson.com/users/add",
+					"protocol": "https",
+					"host": ["dummyjson", "com"],
+					"path": ["users", "add"]
+				},
+				"description": "Имитация создания пользователя через DummyJSON."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('Status code is 200', function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test('Response contains users', function () {",
+							"    const data = pm.response.json();",
+							"    pm.expect(data.users).to.be.an('array').that.is.not.empty;",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://dummyjson.com/users",
+					"protocol": "https",
+					"host": ["dummyjson", "com"],
+					"path": ["users"]
+				},
+				"description": "Получение списка пользователей."
+			},
+			"response": []
+		}
+	]
+}

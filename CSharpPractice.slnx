@@ -2,6 +2,9 @@
   <Folder Name="/LINQ/">
     <Project Path="LINQ/Task1/Task1.csproj" />
   </Folder>
+  <Folder Name="/Rabota_s_bd_v_code/">
+    <Project Path="Rabota_s_bd_v_code/Task1/Task1.csproj" />
+  </Folder>
   <Folder Name="/Unit-тестирование/">
     <Project Path="Unit-тестирование/BookingSystem.Tests/BookingSystem.Tests.csproj" />
     <Project Path="Unit-тестирование/BookingSystem/BookingSystem.csproj" />
